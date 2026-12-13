@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Galaxy Clash</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" width="1280" height="720" aria-label="Galaxy Clash game"></canvas>
+
+      <section id="menu" class="menu">
+        <div class="menu__glow"></div>
+        <div id="homeStep" class="menu-step menu__content">
+          <p class="eyebrow">3 STOCKS · 3 MINUTES</p>
+          <h1><span>GALAXY</span> <strong>CLASH</strong></h1>
+          <p class="tagline">A cosmic brawl of knockout skill</p>
+
+          <div class="home-preview">
+            <div class="home-preview__orb home-preview__orb--blue"></div>
+            <div class="home-preview__orb home-preview__orb--pink"></div>
+            <span>CHOOSE YOUR FIGHTER</span>
+            <span>THEN PICK YOUR ARENA</span>
+          </div>
+
+          <button id="playButton" class="start-button" type="button">
+            <span>PLAY</span>
+            <kbd>ENTER</kbd>
+          </button>
+
+          <div class="home-options">
+            <label class="controller-option">
+              <input id="controllerEnabled" type="checkbox" checked />
+              <span class="controller-option__toggle" aria-hidden="true"></span>
+              <span class="controller-option__copy">
+                <strong>WIRELESS CONTROLLER</strong>
+                <small id="controllerStatus">Connect and press any button</small>
+              </span>
+              <span class="controller-option__badge">GAMEPAD</span>
+            </label>
+            <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">SOUND ON</button>
+          </div>
+          <p class="controller-hint">Pair in Bluetooth settings · ✕ jump · □ attack · △ smash · R1 special · ○ dodge</p>
+
+          <div class="controls">
+            <span><b>A D</b> Move</span>
+            <span><b>W</b> Jump</span>
+            <span><b>J</b> Attack</span>
+            <span><b>K</b> Smash</span>
+            <span><b>E</b> Special</span>
+            <span><b>⇧</b> Dodge</span>
+            <span><b>L</b> Guard</span>
+          </div>
+        </div>
+
+        <div id="fighterStep" class="menu-step menu__content" hidden>
+          <p class="eyebrow">STEP 01 · FIGHTER SELECT</p>
+          <h2 class="menu-title">Choose your fighter</h2>
+          <p class="step-copy">Pick a hero for you and your CPU rival.</p>
+
+          <div class="select-group">
+            <span class="select-label">PLAYER 1</span>
+            <div class="select-cards">
+              <button class="fighter-card fighter-card--nova is-selected" type="button" data-fighter="nova" data-side="player">
+                <span class="fighter-card__number">P1</span>
+                <span class="fighter-card__portrait" aria-hidden="true"><span class="portrait-head"></span><span class="portrait-eye"></span><span class="portrait-core"></span></span>
+                <strong>NOVA</strong><small>All-rounder</small>
+              </button>
+              <button class="fighter-card fighter-card--vex" type="button" data-fighter="vex" data-side="player">
+                <span class="fighter-card__number">P1</span>
+                <span class="fighter-card__portrait" aria-hidden="true"><span class="portrait-head"></span><span class="portrait-eye"></span><span class="portrait-core"></span></span>
+                <strong>VEX</strong><small>Heavy hitter</small>
+              </button>
+              <button class="fighter-card fighter-card--kite" type="button" data-fighter="kite" data-side="player">
+                <span class="fighter-card__number">P1</span>
+                <span class="fighter-card__portrait" aria-hidden="true"><span class="portrait-head"></span><span class="portrait-eye"></span><span class="portrait-core"></span></span>
+                <strong>KITE</strong><small>Long-range ace</small>
+              </button>
+            </div>
+          </div>
+          <div class="select-group select-group--opponent">
+            <span class="select-label">CPU RIVAL</span>
+            <div class="select-cards">
+              <button class="fighter-card fighter-card--nova" type="button" data-fighter="nova" data-side="opponent">
+                <span class="fighter-card__number">CPU</span>
+                <span class="fighter-card__portrait" aria-hidden="true"><span class="portrait-head"></span><span class="portrait-eye"></span><span class="portrait-core"></span></span>
+                <strong>NOVA</strong><small>All-rounder</small>
+              </button>
+              <button class="fighter-card fighter-card--vex is-selected" type="button" data-fighter="vex" data-side="opponent">
+                <span class="fighter-card__number">CPU</span>
+                <span class="fighter-card__portrait" aria-hidden="true"><span class="portrait-head"></span><span class="portrait-eye"></span><span class="portrait-core"></span></span>
+                <strong>VEX</strong><small>Heavy hitter</small>
+              </button>
+              <button class="fighter-card fighter-card--kite" type="button" data-fighter="kite" data-side="opponent">
+                <span class="fighter-card__number">CPU</span>
+                <span class="fighter-card__portrait" aria-hidden="true"><span class="portrait-head"></span><span class="portrait-eye"></span><span class="portrait-core"></span></span>
+                <strong>KITE</strong><small>Long-range ace</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button class="secondary-button" type="button" data-step="home">BACK</button>
+            <button id="fighterNextButton" class="start-button" type="button"><span>CHOOSE STAGE</span><kbd>ENTER</kbd></button>
+          </div>
+        </div>
+
+        <div id="stageStep" class="menu-step menu__content" hidden>
+          <p class="eyebrow">STEP 02 · STAGE SELECT</p>
+          <h2 class="menu-title">Choose your arena</h2>
+          <p class="step-copy">Every clash needs a stage.</p>
+
+          <div class="stage-cards">
+            <button class="stage-card stage-card--orbit is-selected" type="button" data-stage="orbit">
+              <span class="stage-art"><i></i><i></i><i></i></span>
+              <strong>ORBITAL RING</strong><small>Floating above the stars</small>
+            </button>
+            <button class="stage-card stage-card--foundry" type="button" data-stage="foundry">
+              <span class="stage-art"><i></i><i></i><i></i></span>
+              <strong>EMBER FOUNDRY</strong><small>Heat rises from below</small>
+            </button>
+            <button class="stage-card stage-card--harbor" type="button" data-stage="harbor">
+              <span class="stage-art"><i></i><i></i><i></i></span>
+              <strong>NEON HARBOR</strong><small>After dark, by the bay</small>
+            </button>
+          </div>
+
+          <div class="step-actions">
+            <button class="secondary-button" type="button" data-step="fighters">BACK</button>
+            <button id="startButton" class="start-button" type="button"><span>START BRAWL</span><kbd>ENTER</kbd></button>
+          </div>
+          <p class="stage-controller-note">Controller: left stick / D-pad to browse · ✕ confirm · OPTIONS pause</p>
+        </div>
+      </section>
+
+      <div id="pausePanel" class="pause-panel" hidden>
+        <div>
+          <p class="eyebrow">GAME PAUSED</p>
+          <h2>Catch your breath</h2>
+          <button id="resumeButton" type="button">RESUME</button>
+          <button id="quitButton" type="button">QUIT TO MENU</button>
+        </div>
+      </div>
+
+      <div id="resultPanel" class="pause-panel" hidden>
+        <div>
+          <p id="resultLabel" class="eyebrow">MATCH COMPLETE</p>
+          <h2 id="resultTitle">NOVA WINS!</h2>
+          <button id="rematchButton" type="button">REMATCH</button>
+          <button id="resultMenuButton" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
